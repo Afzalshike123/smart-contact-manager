@@ -1,0 +1,47 @@
+<!doctype html>                                                <!--  base is file_name and layout is fragement name ~ is a Tilde -->
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="normal/base::layout(~{::section})">
+<head>
+	<meta charset="UTF-8" />
+	<title> This is a home page </title>
+</head>
+<body>
+<section>
+<div class="container mt-5">
+
+    <div class="card shadow">
+
+        <div class="card-body text-center">
+
+            <h2 class="text-danger">
+                <i class="fas fa-trash"></i>
+                Delete Account
+            </h2>
+
+            <p class="mt-3">
+                This action cannot be undone.
+            </p>
+
+            <form th:action="@{/user/delete-account}"
+                  method="post">
+
+                <button type="submit"
+                        class="btn btn-danger">
+                    Delete My Account
+                </button>
+
+                <a th:href="@{/user/settings}"
+                   class="btn btn-secondary">
+                    Cancel
+                </a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+</section>
+</body>
+</html>

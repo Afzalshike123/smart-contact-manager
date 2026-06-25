@@ -1,0 +1,44 @@
+<!doctype html>                                                <!--  base is file_name and layout is fragement name ~ is a Tilde -->
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="normal/base::layout(~{::section})">
+<head>
+	<meta charset="UTF-8" />
+	<title> This is a home page </title>
+</head>
+<body>
+<section>
+
+ <div class="container">
+ <div class="card">
+ <div class="card-body my-5">
+  <div class="container text-center">
+		   <img src=""  style="height :200px;width: 200px"; class="my_profile_picture" th:src="@{'/image/'+${user.imageUrl}}" onerror="this.src='/image/contact_log.jpeg'" alt="profile photo" />
+		 
+		   
+		   
+		   </div>
+		   <h1 class="text-center mt-3 text-secondary">
+		   
+		   Start Adding Your Contact On Cloud...
+		   </h1>
+		   <div class="text-center">
+		   
+		   
+		   
+		   <a th:href="@{/user/add-contact}" class="btn btn-primary mt-4 btn-block text-uppercase"> Add New Contact</a>
+		   </div>
+ 
+ 
+ 
+ 
+ 
+ </div>
+ 
+ 
+ 
+ </div>
+ 
+ 
+ </div>
+</section>
+</body>
+</html>

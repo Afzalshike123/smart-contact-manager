@@ -1,0 +1,46 @@
+<!doctype html>                                                <!--  base is file_name and layout is fragement name ~ is a Tilde -->
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="normal/base::layout(~{::section})">
+<head>
+	<meta charset="UTF-8" />
+	<title> This is a home page </title>
+</head>
+<body>
+<section>
+<div class="container mt-5">
+
+    <div class="card shadow p-4">
+
+        <h2 class="text-center mb-4">
+            <i class="fas fa-cog"></i> Account Settings
+        </h2>
+
+        <div class="list-group text-center">
+
+            <a th:href="@{/user/change-password}"
+               class="list-group-item list-group-item-action">
+                <i class="fas fa-key text-primary"></i>
+                Change Password
+            </a>
+
+  <a th:href="@{/user/profile}"
+   class="list-group-item list-group-item-action">
+    <i class="fas fa-user-circle text-success"></i>
+    Update Profile
+</a> 
+
+            <a  href="#"
+             onclick="deleteAccount()"
+               class="list-group-item list-group-item-action text-danger">
+                <i class="fas fa-trash"></i>
+                Delete Account
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+ 
+</section>
+</body>
+</html>

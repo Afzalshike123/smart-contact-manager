@@ -1,0 +1,122 @@
+<!doctype html>                                                <!--  base is file_name and layout is fragement name ~ is a Tilde -->
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{base::layout(~{::section})}">
+<head>
+	<meta charset="UTF-8" />
+	<title> This is a home page </title>
+</head>
+<body>
+<section>
+
+ <div class="container">
+    <div class="row"></div>
+ <div class="col-md-6 offset-md-2">
+ <div class="my-card mt-3">
+ 
+      <!--  for message after the signupor login like successfyully -->
+   	<!--  if the message occur then show -->
+    <div th:if="${session.message}" th:classappend="${session.message.type}" class="alert" role="alert">
+      <p  class="text-center" th:text="${session.message.content}"></p>
+      <!-- if the content is show  like message and then after remove  the message  from this-->
+       
+      </div>
+      
+      
+      
+ <div class="container text-center">
+ 
+  <image style ="width:80px;" src="" th:src="@{/image/membership.png}" alt=""/>  
+ </div>
+ 
+    <h1 class ="text-center"> SignUp Here</h1>
+    
+                   <!--  it is one url when i am subimmted -->
+    <form action="" th:action="@{/do_register}" method="post" th:object="${user}">
+                   <!-- name field -->
+  <div class="form-group">
+    <label for="name_field">Enter Name</label>
+    <input
+     type="text" 
+     name="name"
+     class="form-control" 
+     th:classappend="${#fields.hasErrors('name') ? 'is-invalid':''}"
+     id="name_field" 
+     aria-describedby="emailHelp" placeholder="Enter Here"
+       th:field="*{name}"
+       autocomplete="off"
+      >
+      <div class="invalid-feedback" th:each="e:${#fields.errors('name')}" th:text="${e}"></div>
+    
+  </div>
+                   <!-- Email felid -->
+  
+    <div class="form-group mb-3">
+    <label for="email_field">Enter Email</label>
+    <input
+     type="text" 
+     name="email"
+     class="form-control" 
+     th:classappend="${#fields.hasErrors('email') ? 'is-invalid':''}"
+     id="email_field" 
+     aria-describedby="emailHelp" placeholder="Enter Here"
+     th:field="*{email}"
+     autocomplete="off"
+     >
+       <div class="invalid-feedback" th:each="e:${#fields.errors('email')}" th:text="${e}"></div>
+    
+  </div>
+          <!--  Password felid -->
+  
+    <div class="form-group mb-3">
+    <label for="password_field">Enter  Password</label>
+    <input
+     type="password" 
+     name="password"
+     class="form-control" 
+     th:classappend="${#fields.hasErrors('password') ? 'is-invalid':''}"
+     id="password_field" 
+     aria-describedby="emailHelp" 
+     placeholder="Enter Here"
+     th:field="*{password}"
+     autocomplete="new-password"
+     
+     >
+      <div class="invalid-feedback" th:each="e:${#fields.errors('password')}" th:text="${e}"></div>
+    
+  </div>
+  
+            <!--  user about field -->
+  
+    <div class=" form-group mb-3">  
+    <textarea name="about"  th:field="*{about}" placeholder="Enter something Yourself" rows="10" class ="form-control"></textarea>
+    </div>
+         <!-- terms and condition agreement -->
+       <div class= "form-group from check">
+       
+       <input type="checkbox" 
+       name="agreement"
+       class="form-check-input"
+       id="agreement"
+       
+       />
+       <lable for ="agreement"> Accept terms and conditions</lable>
+       
+       </div>
+       
+       
+    <div class="container text-center mt-5">
+    
+    <button type="submit" class="btn  bg-primary btn-block  text-white">Submit</button>
+     <button  type="reset" class="btn  btn-warning  btn-block text-white">Reset</button>
+    </div>
+    
+    
+    </form>
+ </div>
+ 
+ 
+ </div>
+ 
+ </div>
+</section>
+</body>
+</html>
